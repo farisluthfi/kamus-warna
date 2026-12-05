@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamus Warna — Digitalisasi Daftar Istilah Warna (1984)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#katalog" class="brand" data-tab="katalog">
+        <span class="brand-title">Kamus Warna</span>
+        <span class="brand-subtitle">Digitalisasi Daftar Istilah Warna (1984)</span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav-desktop" aria-label="Navigasi Utama">
+          <button type="button" class="nav-btn active" data-tab="katalog">Katalog</button>
+          <button type="button" class="nav-btn" data-tab="picker">Color Picker</button>
+          <button type="button" class="nav-btn" data-tab="panduan">Panduan Penggunaan</button>
+          <button type="button" class="nav-btn" data-tab="tentang">Tentang &amp; Daftar Pustaka</button>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">Mode Gelap</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+      </div>
+    </div>
+    <nav class="nav-mobile" id="mobileNav" aria-label="Navigasi Seluler">
+      <button type="button" class="nav-btn active" data-tab="katalog">Katalog</button>
+      <button type="button" class="nav-btn" data-tab="picker">Color Picker</button>
+      <button type="button" class="nav-btn" data-tab="panduan">Panduan Penggunaan</button>
+      <button type="button" class="nav-btn" data-tab="tentang">Tentang &amp; Daftar Pustaka</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-katalog" class="tab-panel active">
+      <div class="hero">
+        <div class="container">
+          <span class="hero-eyebrow">Ensiklopedia Warna Digital · Edisi 1984</span>
+          <h1 class="hero-title">Kamus Warna</h1>
+          <p class="hero-subtitle">Menjelajahi kekayaan istilah warna dalam bahasa Indonesia, Inggris, dan Malaysia.</p>
+          <p class="hero-desc">Digitalisasi interaktif dari Daftar Istilah Warna (1984), sebuah karya referensi yang diterbitkan oleh Pusat Pembinaan dan Pengembangan Bahasa.</p>
+
+          <div class="stats-grid" aria-label="Statistik Katalog">
+            <div class="stat-card">
+              <span class="stat-value" id="statTotal">0</span>
+              <span class="stat-label">Total Istilah Warna</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="statId">0</span>
+              <span class="stat-label">Entri Bahasa Indonesia</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="statEn">0</span>
+              <span class="stat-label">Padanan Bahasa Inggris</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="statMy">0</span>
+              <span class="stat-label">Padanan Bahasa Malaysia</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="statCategories">0</span>
+              <span class="stat-label">Kategori Warna</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-section">
+        <div class="container">
+          <div class="controls-panel">
+            <div class="controls-top">
+              <div class="control-group">
+                <label class="control-label" for="searchInput">Cari Istilah atau Kode HEX</label>
+                <input type="search" id="searchInput" class="input-field" placeholder="Contoh: biru telang, amethyst, kelabu asap, #C41E3A...">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="languageFilter">Prioritas Bahasa Pencarian</label>
+                <select id="languageFilter" class="select-field">
+                  <option value="all">Semua Bahasa</option>
+                  <option value="id">Bahasa Indonesia</option>
+                  <option value="en">Bahasa Inggris</option>
+                  <option value="my">Bahasa Malaysia</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="sortSelect">Urutkan Berdasarkan</label>
+                <select id="sortSelect" class="select-field">
+                  <option value="az">Alfabetis (A–Z)</option>
+                  <option value="za">Alfabetis (Z–A)</option>
+                  <option value="spectrum">Spektrum Warna</option>
+                  <option value="hue">Nilai Hue (0°–360°)</option>
+                  <option value="lightness">Tingkat Kecerahan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="category-pills" id="categoryPills" aria-label="Filter Kategori Warna"></div>
+          </div>
+
+          <div class="toolbar-meta">
+            <div class="result-count" id="resultCount">Memuat katalog...</div>
+            <div class="data-actions">
+              <button type="button" class="btn btn-sm" id="exportJsonBtn">Export JSON</button>
+              <button type="button" class="btn btn-sm" id="exportCsvBtn">Export CSV</button>
+              <label class="btn btn-sm" for="importJsonInput">Import JSON</label>
+              <input type="file" id="importJsonInput" accept=".json,application/json" class="sr-only">
+              <button type="button" class="btn btn-sm" id="resetDbBtn" style="display: none;">Pulihkan Data 1984</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section id="tab-picker" class="tab-panel">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Eksplorasi &amp; Color Picker</h2>
+          <p class="section-desc">Pilih warna secara visual atau masukkan nilai HEX, RGB, maupun HSL untuk menemukan istilah warna terdekat dalam Daftar Istilah Warna (1984) menggunakan perhitungan jarak warna perseptual CIELAB Delta E 2000.</p>
+        </div>
+
+        <div class="picker-layout">
+          <div class="picker-card">
+            <div class="picker-preview-box" id="pickerPreviewBox">
+              <span id="pickerPreviewText"></span>
+            </div>
+
+            <div class="picker-native-wrap">
+              <input type="color" id="pickerNative" class="picker-native" value="#7C3028" aria-label="Pilih warna visual">
+              <div>
+                <div class="control-label">Pemilih Warna Visual</div>
+                <small style="color: var(--text-muted);">Klik kotak warna untuk memilih secara langsung.</small>
+              </div>
+            </div>
+
+            <div class="picker-inputs-grid">
+              <div class="control-group">
+                <label class="control-label" for="pickerHex">Kode HEX</label>
+                <input type="text" id="pickerHex" class="input-field" value="#7C3028" maxlength="7">
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Nilai RGB (0–255)</span>
+                <div class="rgb-hsl-row">
+                  <input type="number" id="pickerR" class="input-field" min="0" max="255" aria-label="Red">
+                  <input type="number" id="pickerG" class="input-field" min="0" max="255" aria-label="Green">
+                  <input type="number" id="pickerB" class="input-field" min="0" max="255" aria-label="Blue">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Nilai HSL (H 0–360, S &amp; L 0–100)</span>
+                <div class="rgb-hsl-row">
+                  <input type="number" id="pickerH" class="input-field" min="0" max="360" aria-label="Hue">
+                  <input type="number" id="pickerS" class="input-field" min="0" max="100" aria-label="Saturation">
+                  <input type="number" id="pickerL" class="input-field" min="0" max="100" aria-label="Lightness">
+                </div>
+              </div>
+            </div>
+
+            <div class="card-actions" style="margin-top: 1.25rem;">
+              <button type="button" class="btn btn-sm" id="pickerCopyHex">Copy HEX</button>
+              <button type="button" class="btn btn-sm" id="pickerCopyRgb">Copy RGB</button>
+              <button type="button" class="btn btn-sm" id="pickerCopyHsl">Copy HSL</button>
+            </div>
+          </div>
+
+          <div class="picker-card">
+            <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem;">Warna Terdekat dalam Katalog</h3>
+            <div id="closestColorResult"></div>
+            <h4 style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.65rem;">Alternatif Terdekat Lainnya</h4>
+            <div class="nearby-list" id="nearbyColorsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-panduan" class="tab-panel">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Panduan Penggunaan</h2>
+          <p class="section-desc">Petunjuk lengkap memanfaatkan fitur pencarian, pengelompokan spektrum, color picker, dan penyalinan kode warna pada Kamus Warna.</p>
+        </div>
+
+        <div class="editorial-layout">
+          <div class="editorial-card">
+            <div class="notice-box">
+              <strong>Catatan Transparansi Digitalisasi:</strong> Nama istilah dan padanan bahasa berasal dari dokumen Daftar Istilah Warna (1984). Representasi warna digital, termasuk HEX, RGB, dan HSL, merupakan hasil pemetaan dan interpretasi untuk kebutuhan tampilan digital, bukan klaim bahwa kode tersebut tercantum dalam dokumen asli.
+            </div>
+          </div>
+
+          <div class="editorial-card">
+            <h3>Sepuluh Langkah Penggunaan</h3>
+            <ol class="guide-list">
+              <li class="guide-item">
+                <h4>1. Cara Mencari Istilah Warna</h4>
+                <p>Ketik nama warna dalam bahasa Indonesia, Inggris, Malaysia, kategori, atau kode HEX pada kolom pencarian di bagian atas Katalog. Pencarian bekerja secara langsung (real-time) dan tidak membedakan huruf besar maupun kecil.</p>
+              </li>
+              <li class="guide-item">
+                <h4>2. Cara Membaca Tiga Padanan Bahasa</h4>
+                <p>Setiap kartu menampilkan tiga tingkat tipografi: baris paling atas bercetak tebal adalah istilah utama Bahasa Indonesia, baris kedua bercetak miring adalah padanan Bahasa Inggris, dan baris ketiga adalah padanan Bahasa Malaysia. Tanda garis (—) menandakan padanan tidak tercetak pada halaman sumber.</p>
+              </li>
+              <li class="guide-item">
+                <h4>3. Cara Menggunakan Kategori Warna</h4>
+                <p>Klik tombol kategori (Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu, Merah muda, Oranye kecokelatan, Cokelat, Putih, Abu-abu, Hitam, atau Lainnya) untuk menyaring katalog berdasarkan kelompok warna digital.</p>
+              </li>
+              <li class="guide-item">
+                <h4>4. Cara Mengurutkan Warna Berdasarkan Spektrum</h4>
+                <p>Pilih menu "Urutkan Berdasarkan" lalu pilih "Spektrum Warna" untuk menyusun katalog secara berurutan dari Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu, hingga warna netral. Tersedia pula urutan alfabetis A–Z, Z–A, Hue, dan Kecerahan.</p>
+              </li>
+              <li class="guide-item">
+                <h4>5. Cara Menggunakan Color Picker</h4>
+                <p>Buka tab "Color Picker", pilih warna secara visual atau ketik nilai HEX/RGB/HSL. Sistem secara otomatis menghitung jarak warna perseptual CIELAB Delta E 2000 dan menampilkan istilah warna terdekat dari katalog 1984 tanpa mengubah basis data asli.</p>
+              </li>
+              <li class="guide-item">
+                <h4>6. Cara Membaca Kode HEX</h4>
+                <p>Kode HEX berupa enam digit heksadesimal diawali tanda pagar (contoh: #C41E3A) yang merepresentasikan intensitas merah, hijau, dan biru secara berurutan untuk penggunaan web dan desain grafis.</p>
+              </li>
+              <li class="guide-item">
+                <h4>7. Cara Membaca Kode RGB</h4>
+                <p>RGB (Red, Green, Blue) menunjukkan komposisi warna layar melalui tiga angka dari 0 hingga 255, misalnya rgb(196, 30, 58).</p>
+              </li>
+              <li class="guide-item">
+                <h4>8. Cara Membaca Kode HSL</h4>
+                <p>HSL terdiri dari Hue (sudut warna 0°–360°), Saturation (kejenuhan 0%–100%), dan Lightness (kecerahan 0%–100%). Format ini memudahkan pemahaman nuansa dan pengelompokan spektrum.</p>
+              </li>
+              <li class="guide-item">
+                <h4>9. Cara Menyalin Kode Warna</h4>
+                <p>Klik tombol "Copy HEX" atau "Copy RGB" langsung pada kartu warna, atau klik kartu untuk membuka jendela detail yang menyediakan tombol salin HEX, RGB, HSL, serta tombol "Salin Semua Informasi Warna".</p>
+              </li>
+              <li class="guide-item">
+                <h4>10. Cara Menggunakan Mode Terang dan Gelap</h4>
+                <p>Klik tombol "Mode Gelap" atau "Mode Terang" di pojok kanan atas. Pilihan tema disimpan otomatis di browser melalui localStorage sehingga tetap aktif saat halaman dibuka kembali.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tentang" class="tab-panel">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Tentang &amp; Daftar Pustaka</h2>
+          <p class="section-desc">Informasi proyek digitalisasi, identitas bibliografi dokumen primer tahun 1984, daftar pustaka asli buku, serta catatan hak penggunaan.</p>
+        </div>
+
+        <div class="editorial-layout">
+          <div class="editorial-card">
+            <h3>A. Tentang Proyek</h3>
+            <p>Website ini merupakan proyek digitalisasi interaktif dari karya referensi <strong>Daftar Istilah Warna (1984)</strong> yang diterbitkan oleh Pusat Pembinaan dan Pengembangan Bahasa, Departemen Pendidikan dan Kebudayaan Republik Indonesia. Naskah asli buku tersebut semula merupakan bahan Sidang Majelis Bahasa Indonesia-Malaysia yang disunting dan diterbitkan dengan dana Proyek Penelitian Pusat.</p>
+            <p>Tujuan utama proyek ini adalah:</p>
+            <ul class="bib-list">
+              <li>Melestarikan referensi historis istilah warna bahasa Indonesia beserta padanannya.</li>
+              <li>Memudahkan pencarian istilah warna secara cepat dan terstruktur.</li>
+              <li>Menghubungkan padanan istilah dalam tiga bahasa: Indonesia, Inggris, dan Malaysia.</li>
+              <li>Menyajikan representasi visual warna digital yang konsisten dan mudah dijelajahi.</li>
+              <li>Memudahkan pemanfaatan kode warna (HEX, RGB, HSL) untuk kebutuhan desain digital, pendidikan, dan penelitian.</li>
+            </ul>
+            <p style="margin-top: 1rem;">Seluruh entri ditranskripsikan secara langsung dari dokumen hasil pemindaian 21 halaman yang dilampirkan. Seluruh bagian tabel utama Bahasa Indonesia–Inggris–Malaysia (halaman buku 3 hingga 14) telah diperiksa dan didigitalisasi secara utuh.</p>
+          </div>
+
+          <div class="editorial-card">
+            <h3>B. Daftar Pustaka &amp; Identitas Sumber Primer</h3>
+            <p><strong>Referensi Utama:</strong><br>
+            Adiwimarta, Sri Sukesi, Dini, Hasjmi, Hakim, Lukman, Soebadio, Haryati, Halim, Amran, &amp; Sutanto, Astrid. (1984). <em>Daftar Istilah Warna</em>. Jakarta: Pusat Pembinaan dan Pengembangan Bahasa.</p>
+            <p><em>Data istilah warna ditranskripsikan dari dokumen hasil pemindaian yang menjadi sumber digitalisasi proyek ini.</em></p>
+
+            <table class="meta-table">
+              <tbody>
+                <tr>
+                  <th>Judul Dokumen</th>
+                  <td>Daftar Istilah Warna</td>
+                </tr>
+                <tr>
+                  <th>Tahun Terbit</th>
+                  <td>1984</td>
+                </tr>
+                <tr>
+                  <th>Staf Inti Proyek Pusat</th>
+                  <td>Dra. Sri Sukesi Adiwimarta (Pemimpin), Drs. Hasjmi Dini (Bendaharawan), Drs. Lukman Hakim (Sekretaris), Prof. Dr. Haryati Soebadio, Prof. Dr. Amran Halim, dan Dr. Astrid Sutanto (Konsultan)</td>
+                </tr>
+                <tr>
+                  <th>Penerbit &amp; Alamat</th>
+                  <td>Pusat Pembinaan dan Pengembangan Bahasa, Departemen Pendidikan dan Kebudayaan — Jalan Daksinapati Barat IV, Rawamangun, Jakarta Timur</td>
+                </tr>
+                <tr>
+                  <th>Jenis &amp; Kategori</th>
+                  <td>Book — Pendidikan &gt; Bahasa dan Kesusastraan &gt; Kamus Bahasa (Divisi: Badan Pengembangan dan Pembinaan Bahasa)</td>
+                </tr>
+                <tr>
+                  <th>Status Katalog Sumber</th>
+                  <td>In Press (sesuai metadata arsip yang menyertai dokumen)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h4 style="margin-top: 1.5rem; font-family: var(--font-display); font-size: 1.1rem;">Daftar Pustaka Asli dalam Dokumen (Halaman 26)</h4>
+            <ul class="bib-list">
+              <li>Anonim. 1965. <em>Colour guide for stamp collectors</em>. Stanley Gibbons, London.</li>
+              <li>Anonim. 1974. <em>Istilah seni lukis</em>. Dewan Bahasa dan Pustaka, Kuala Lumpur.</li>
+              <li>Bartlett, H.H. 1929. Colour nomenclature in Batak and Malay. <em>Pap. Mich. Acad. Sci. Arts &amp; Lett.</em> 20:1-52.</li>
+              <li>Dade, H.E. 1949. Colour terminology in biology. <em>Mycol. Pap.</em> 6:1-22.</li>
+              <li>Henderson, D.M., Orton, P.D. &amp; Watling, R. 1969. <em>Flora of British Fungi. Colour identification chart</em>. Royal Botanic Garden, Edinburgh.</li>
+              <li>Kornerup, A. &amp; Wanscher, J.H. 1978. <em>Methuen handbook of colour</em>. Methuen, London.</li>
+              <li>Maass, A. 1912. Ueber das Farbenempfindungsvermogen bei den Minangkabauern. <em>Durch Zentral-Sumatra</em> 2:153-152.</li>
+              <li>Rayner, R.W. 1970. <em>A mycological colour chart</em>. Comm. Mycol. Inst., Kew.</li>
+              <li>Ridgway, R. 1912. <em>Colour standards and nomenclature</em>, Washington.</li>
+              <li>Stearn, W.T. 1966. <em>Botanical Latin</em>. Nelson, London.</li>
+              <li>Yamin, M. 1951. <em>600 Tahun Sang Merah Putih</em>. Siguntang, Jakarta.</li>
+            </ul>
+          </div>
+
+          <div class="editorial-card">
+            <h3>C. Hak Penggunaan</h3>
+            <p>Website ini disusun sebagai proyek digitalisasi untuk kepentingan pendidikan, penelitian, referensi kebahasaan, dan penggunaan umum secara nonkomersial. Berdasarkan halaman hak cipta dokumen asli (halaman iv), hak cipta naskah <em>Daftar Istilah Warna (1984)</em> berada pada Departemen Pendidikan dan Kebudayaan, dengan ketentuan bahwa sebagian atau seluruh isi buku dilarang digunakan atau diperbanyak tanpa izin tertulis dari penerbit, kecuali dalam hal kutipan untuk keperluan penulisan artikel atau karangan ilmiah.</p>
+            <p>Proyek ini tidak membuat klaim bahwa dokumen sumber telah memasuki domain publik. Antarmuka perangkat lunak serta pemetaan nilai warna digital (HEX, RGB, HSL) merupakan hasil pengolahan terpisah yang menyertai transkripsi referensi ini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Kamus Warna — Digitalisasi Daftar Istilah Warna (1984) · Pusat Pembinaan dan Pengembangan Bahasa, Jakarta.</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="colorModal" role="dialog" aria-modal="true" aria-label="Detail Istilah Warna">
+    <div class="modal-dialog" id="colorModalDialog"></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/database.js"></script>
+  <script src="js/color-utils.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/picker.js"></script>
+  <script src="js/export-import.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
